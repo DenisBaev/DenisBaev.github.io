@@ -427,7 +427,7 @@ p.nominalBounds = new cjs.Rectangle(-0.4,-0.4,116.60000000000001,26.5);
 		this.cursor = "pointer";
 		
 		this.stop();
-		this.letfield.color = "DarkGreen";
+		this.letfield.color = "#003300";
 		
 		pb = false; //нажата ли буква
 		
