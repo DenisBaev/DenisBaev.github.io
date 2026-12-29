@@ -3,7 +3,7 @@
 var p; // shortcut to reference prototypes
 var lib={};var ss={};var img={};
 lib.ssMetadata = [
-		{name:"newhangman_atlas_", frames: [[1938,316,105,105],[1102,645,659,93],[1102,830,652,88],[1828,316,108,108],[1324,920,223,24],[1324,946,223,24],[1549,947,210,23],[1763,645,277,63],[1763,710,277,63],[1102,469,755,86],[1102,557,755,86],[1102,740,652,88],[1828,426,75,26],[1859,454,75,26],[1756,775,261,60],[1859,482,64,22],[1756,837,233,53],[1756,892,233,53],[1102,920,220,50],[1687,316,139,130],[1687,0,302,314],[0,622,1100,620],[0,0,1100,620],[0,1244,975,50],[0,1296,1100,33],[1102,0,583,467],[1938,423,70,70]]}
+		{name:"newhangman_atlas_", frames: [[1516,192,105,105],[1102,492,659,93],[1102,587,652,88],[1406,132,108,108],[1763,518,223,24],[1763,492,223,24],[1763,544,210,23],[1547,65,277,63],[1547,0,277,63],[1102,404,755,86],[1102,316,755,86],[1102,677,652,88],[1971,100,75,26],[1971,72,75,26],[1547,130,261,60],[1623,192,64,22],[1810,130,233,53],[1810,185,233,53],[1623,240,220,50],[1406,0,139,130],[1102,0,302,314],[0,0,1100,620],[0,622,1100,620],[0,1244,975,50],[0,1296,1100,33],[1971,0,70,70],[1826,0,143,115]]}
 ];
 
 
@@ -186,14 +186,14 @@ lib.ssMetadata = [
 
 
 
-(lib.mouse_white = function() {
+(lib.onlettersh = function() {
 	this.initialize(ss["newhangman_atlas_"]);
 	this.gotoAndStop(25);
 }).prototype = p = new cjs.Sprite();
 
 
 
-(lib.onlettersh = function() {
+(lib.white_fox = function() {
 	this.initialize(ss["newhangman_atlas_"]);
 	this.gotoAndStop(26);
 }).prototype = p = new cjs.Sprite();
@@ -360,13 +360,13 @@ p.nominalBounds = new cjs.Rectangle(0,0,70,70);
 	this.initialize(mode,startPosition,loop,{});
 
 	// Слой_1
-	this.instance = new lib.mouse_white();
+	this.instance = new lib.white_fox();
 	this.instance.parent = this;
-	this.instance.setTransform(0,0,0.2453,0.2453);
+	this.instance.setTransform(-43,-44,1.5979,1.4483);
 
 	this.timeline.addTween(cjs.Tween.get(this.instance).wait(1));
 
-}).prototype = getMCSymbolPrototype(lib.Mouse, new cjs.Rectangle(0,0,143,114.6), null);
+}).prototype = getMCSymbolPrototype(lib.Mouse, new cjs.Rectangle(-43,-44,228.5,166.6), null);
 
 
 (lib.Gingerman = function(mode,startPosition,loop) {
@@ -427,98 +427,98 @@ p.nominalBounds = new cjs.Rectangle(-0.4,-0.4,116.60000000000001,26.5);
 		this.cursor = "pointer";
 		
 		this.stop();
-		this.letfield.color="DarkGreen";		
-			
+		this.letfield.color = "DarkGreen";
+		
 		pb = false; //нажата ли буква
 		
-		this.on('click', function (e){	
+		this.on('click', function (e) {
 		
-		if ((attempts!=0) && (pb==false)){
-
-		playsound(selectletter);	
-					
-		t = 0;
-		z = 0;
-			
-		tn = this.name;
-		tb = abcontainer.getChildByName(tn);
-			
-		//Circular progress bar 
-		var arca = new createjs.Shape();
-		stage.addChild(arca);
+			if ((attempts != 0) && (pb == false)) {
 		
-		pb = true;//button is pressed	
-			
-		ax=this.x+24.5;
-		ay=this.y+27.3;
-		
-		var deegres = 0;
-		procent = 0;
-		oneProcent = 360 / 100;
-		result = oneProcent * 100;
-			
-		//Таймер
-		
-		fps = 1000 / 200;
-			
-		let clock = setInterval(function() {
-			
-			deegres += 8;
-			pb=true;
-			procent = deegres / oneProcent;	
-			
-			arca.graphics.beginStroke("DarkSeaGreen")
-			
-			.setStrokeStyle(5);	
-			
-			arca.graphics.arc( ax, ay, 29, (Math.PI/180) * 270, (Math.PI/180) * (270 + deegres));
-			
-			if (deegres >= result) {
-				clearInterval(clock);
-				deegres = 0;
-				arca.graphics.endStroke();	
-				stage.removeChild(arca);		
+				playsound(selectletter);		
 				
-		//Проверка буквы
-				while (t <	w.length) {
-			if (tn==w[t]) {		
-				container.getChildAt(t).gotoAndStop(1);
-				z++;		
-				letrues++;
-				if (letrues==w.length) {
-					playsound(win);	
-					attempts=0;			
-					changeTextInFields("Слово угадано! :-)","");
-					root.continue_btn.visible=true;
-				}else{
-					playsound(openletter);	
-				}
-				}
-				t++;
-				if ((t==w.length)&&(z==0)) {
-				attempts--;	
-				root.tf.text=String(root.tf.text - 1);
-				//monster moving
-				ms++;
-				if (ms<7) {//озвучка (с шага 2)		
-					playsound(mousesteps[Number(ms-2)]);		
-		}			
-				setTimeout(movingMonster, 120);
-				if (attempts==0) {		
-				playsound(eaten);	
-				setTimeout(openWord, 3300);
-				}
-				}
-		}
-				tb.visible=false;
-				pb=false;
-			} 
-		}, fps);	
-				
-		pressletters+=this.name;  
-		this.gotoAndStop(this.currentFrame + 1);
+				t = 0;
+				z = 0;
 		
-		}
+				tn = this.name;
+				tb = abcontainer.getChildByName(tn);
+		
+				//Circular progress bar 
+				var arca = new createjs.Shape();
+				stage.addChild(arca);
+		
+				pb = true; //button is pressed	
+		
+				ax = this.x + 24.5;
+				ay = this.y + 27.3;
+		
+				var deegres = 0;
+				procent = 0;
+				oneProcent = 360 / 100;
+				result = oneProcent * 100;
+		
+				//Таймер
+		
+				fps = 1000 / 200;
+		
+				let clock = setInterval(function () {
+		
+					deegres += 8;
+					pb = true;
+					procent = deegres / oneProcent;
+		
+					arca.graphics.beginStroke("DarkSeaGreen")
+		
+					.setStrokeStyle(5);
+		
+					arca.graphics.arc(ax, ay, 29, (Math.PI / 180) * 270, (Math.PI / 180) * (270 + deegres));
+		
+					if (deegres >= result) {
+						clearInterval(clock);
+						deegres = 0;
+						arca.graphics.endStroke();
+						stage.removeChild(arca);
+		
+						//Проверка буквы
+						while (t < w.length) {
+							if (tn == w[t]) {
+								container.getChildAt(t).gotoAndStop(1);
+								z++;
+								letrues++;
+								if (letrues == w.length) {
+									playsound(win);
+									attempts = 0;
+									changeTextInFields("Слово угадано! :-)", "");
+									root.continue_btn.visible = true;
+								} else {
+									playsound(openletter);
+								}
+							}
+							t++;
+							if ((t == w.length) && (z == 0)) {
+								attempts--;
+								root.tf.text = String(root.tf.text - 1);
+								//monster moving
+								ms++;
+								if (ms < 7) { //озвучка (с шага 2)		
+									playsound(mousesteps[Number(ms - 2)]);
+								}
+								setTimeout(movingMonster, 120);
+								if (attempts == 0) {
+									playsound(eaten);
+									setTimeout(openWord, 3300);
+								}
+							}
+						}
+						tb.visible = false;
+						pb = false;
+					}
+				}, fps);
+		
+				pressletters += this.name;
+				this.gotoAndStop(this.currentFrame + 1);
+		
+			}
 		
 		});
 	}
@@ -690,21 +690,21 @@ p.nominalBounds = new cjs.Rectangle(-2.7,-0.1,54,54);
 	this.continue_btn.setTransform(459,347,1.173,1.1879,0,0,0,0,0.2);
 	new cjs.ButtonHelper(this.continue_btn, 0, 1, 2);
 
-	this.tf = new cjs.Text("6", "25px 'Arial'", "#33FF00");
+	this.tf = new cjs.Text("6", "42px 'Arial'", "#33FF00");
 	this.tf.name = "tf";
 	this.tf.textAlign = "center";
-	this.tf.lineHeight = 30;
-	this.tf.lineWidth = 20;
+	this.tf.lineHeight = 49;
+	this.tf.lineWidth = 24;
 	this.tf.parent = this;
-	this.tf.setTransform(1029,498.7);
+	this.tf.setTransform(1068.95,527.2);
 
-	this.mtf = new cjs.Text("Осталось попыток:", "18px 'Arial'", "#FFFFFF");
+	this.mtf = new cjs.Text("Осталось попыток:", "28px 'Arial'", "#FFFFFF");
 	this.mtf.name = "mtf";
 	this.mtf.textAlign = "center";
-	this.mtf.lineHeight = 22;
-	this.mtf.lineWidth = 183;
+	this.mtf.lineHeight = 33;
+	this.mtf.lineWidth = 276;
 	this.mtf.parent = this;
-	this.mtf.setTransform(938.5,503.2);
+	this.mtf.setTransform(921,535.2);
 
 	this.timeline.addTween(cjs.Tween.get({}).to({state:[{t:this.sbar}]}).to({state:[{t:this.mtf},{t:this.tf},{t:this.continue_btn}]},1).wait(2));
 
@@ -733,7 +733,7 @@ p.nominalBounds = new cjs.Rectangle(-2.7,-0.1,54,54);
 
 	this.instance_1 = new lib.head01();
 	this.instance_1.parent = this;
-	this.instance_1.setTransform(0,2,1.0005,1);
+	this.instance_1.setTransform(12,0,1.0005,1);
 
 	this.timeline.addTween(cjs.Tween.get({}).to({state:[]}).to({state:[{t:this.instance_1},{t:this.instance}]},1).wait(2));
 
@@ -757,7 +757,7 @@ lib.properties = {
 	color: "#FFFFFF",
 	opacity: 1.00,
 	manifest: [
-		{src:"images/newhangman_atlas_.png", id:"newhangman_atlas_"}
+		{src:"images/newhangman_atlas_.png?1798508191908", id:"newhangman_atlas_"}
 	],
 	preloads: []
 };
