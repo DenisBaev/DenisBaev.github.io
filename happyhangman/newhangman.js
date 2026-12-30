@@ -3,7 +3,7 @@
 var p; // shortcut to reference prototypes
 var lib={};var ss={};var img={};
 lib.ssMetadata = [
-		{name:"newhangman_atlas_", frames: [[1516,192,105,105],[1102,492,659,93],[1102,587,652,88],[1406,132,108,108],[1763,518,223,24],[1763,492,223,24],[1763,544,210,23],[1547,65,277,63],[1547,0,277,63],[1102,404,755,86],[1102,316,755,86],[1102,677,652,88],[1971,100,75,26],[1971,72,75,26],[1547,130,261,60],[1623,192,64,22],[1810,130,233,53],[1810,185,233,53],[1623,240,220,50],[1406,0,139,130],[1102,0,302,314],[0,0,1100,620],[0,622,1100,620],[0,1244,975,50],[0,1296,1100,33],[1971,0,70,70],[1826,0,143,115]]}
+		{name:"newhangman_atlas_", frames: [[1516,192,105,105],[1102,492,659,93],[1102,677,652,88],[1406,132,108,108],[1763,518,223,24],[1763,492,223,24],[1763,544,210,23],[1547,0,277,63],[1547,65,277,63],[1102,404,755,86],[1102,316,755,86],[1102,587,652,88],[1971,100,75,26],[1971,72,75,26],[1547,130,261,60],[1623,192,64,22],[1810,185,233,53],[1810,130,233,53],[1623,240,220,50],[1406,0,139,130],[1102,0,302,314],[0,0,1100,620],[0,622,1100,620],[0,1244,975,50],[0,1296,1100,33],[1971,0,70,70],[1826,0,143,115]]}
 ];
 
 
@@ -532,13 +532,14 @@ p.nominalBounds = new cjs.Rectangle(-0.4,-0.4,116.60000000000001,26.5);
 	this.timeline.addTween(cjs.Tween.get(this).call(this.frame_0).wait(1).call(this.frame_1).wait(1));
 
 	// letter_field
-	this.letfield = new cjs.Text("А", "bold 36px 'Arial'", "#005A0D");
+	this.letfield = new cjs.Text("А", "bold 36px 'Arial'", "#003300");
 	this.letfield.name = "letfield";
 	this.letfield.textAlign = "center";
 	this.letfield.lineHeight = 42;
 	this.letfield.lineWidth = 45;
 	this.letfield.parent = this;
 	this.letfield.setTransform(24.1,10.1);
+	this.letfield.shadow = new cjs.Shadow("rgba(255,255,255,1)",0,0,7);
 
 	this.timeline.addTween(cjs.Tween.get(this.letfield).wait(2));
 
@@ -554,7 +555,7 @@ p.nominalBounds = new cjs.Rectangle(-0.4,-0.4,116.60000000000001,26.5);
 	this.timeline.addTween(cjs.Tween.get({}).to({state:[{t:this.instance}]}).to({state:[{t:this.instance_1}]},1).wait(1));
 
 }).prototype = p = new cjs.MovieClip();
-p.nominalBounds = new cjs.Rectangle(-2.7,-0.1,54,54);
+p.nominalBounds = new cjs.Rectangle(-8.2,-0.1,68,64.19999999999999);
 
 
 // stage content:
@@ -757,7 +758,7 @@ lib.properties = {
 	color: "#FFFFFF",
 	opacity: 1.00,
 	manifest: [
-		{src:"images/newhangman_atlas_.png?1798508191908", id:"newhangman_atlas_"}
+		{src:"images/newhangman_atlas_.png?1798666404061", id:"newhangman_atlas_"}
 	],
 	preloads: []
 };
